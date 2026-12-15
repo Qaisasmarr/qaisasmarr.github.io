@@ -1622,6 +1622,121 @@
           padding: 15px 0;
         }
       }
+
+      /* Beyond the code & mats */
+      .beyond-intro {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        align-items: center;
+        gap: clamp(24px,5vw,72px);
+        margin-bottom: 46px;
+      }
+      .beyond-eyebrow {
+        font: 18px var(--font-display);
+        letter-spacing: 2px;
+        color: #b9d8be;
+        margin: 0 0 12px;
+      }
+      .beyond-lead {
+        font: 600 clamp(26px,3.1vw,39px)/1.22 var(--font-body);
+        letter-spacing: -1.1px;
+        margin: 0 0 16px;
+      }
+      .beyond-copy .subtle { margin: 0; max-width: 48ch; }
+      .beyond-scene {
+        margin: 0;
+        border: 1px solid #566778;
+        background: #161f32;
+        overflow: hidden;
+      }
+      .beyond-scene svg { display: block; width: 100%; height: auto; }
+      .beyond-scene figcaption {
+        display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+        padding: 10px 14px;
+        font: 17px var(--font-display);
+        color: #c2d6cc;
+        border-top: 1px solid #566778;
+      }
+      .beyond-label {
+        font: 21px var(--font-display);
+        letter-spacing: 1.5px;
+        color: #b9d8be;
+        margin: 0 0 20px;
+      }
+      .beyond-books {
+        list-style: none;
+        margin: 0 0 46px;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(3,minmax(0,1fr));
+        gap: clamp(16px,3vw,32px);
+      }
+      .beyond-book {
+        display: grid;
+        grid-template-columns: minmax(70px,104px) minmax(0,1fr);
+        gap: 16px;
+        align-items: start;
+        padding: 20px 0;
+        border-top: 1px solid #46516d;
+      }
+      .beyond-jacket {
+        position: relative;
+        aspect-ratio: 2 / 3;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 5px;
+        overflow: hidden;
+        padding: 12px 8px 10px 13px;
+        box-shadow: 3px 3px 0 #050612, 5px 4px 0 #363c4a;
+        font: 700 clamp(9px,1.15vw,12px)/1.2 var(--font-body);
+        overflow-wrap: break-word;
+        border-radius: 1px 3px 3px 1px;
+      }
+      .beyond-jacket:before {
+        content: ''; position: absolute; inset: 0 auto 0 0; width: 6px;
+        background: #0003; border-right: 1px solid #ffffff35;
+      }
+      .beyond-jacket small { font-size: 8px; line-height: 1.3; font-weight: 600; letter-spacing: .3px; }
+      .beyond-jacket svg { width: 100%; height: auto; max-height: 42%; }
+      .jacket-mountain { background: #e5d5bd; color: #45372f; }
+      .jacket-minimal { background: #dfe5e0; color: #213832; }
+      .jacket-resilience { background: #353d3b; color: #f8e7b6; }
+      .beyond-book h4 { font-size: 16px; line-height: 1.35; margin: 2px 0 4px; }
+      .beyond-author { color: #b9d8be; font: 17px var(--font-display); margin: 0 0 9px; }
+      .beyond-book .subtle { font-size: 14px; line-height: 1.65; margin: 0; }
+      .beyond-principles {
+        list-style: none; padding: 0; margin: 0;
+        display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 36px;
+        counter-reset: beyond-principle;
+      }
+      .beyond-principles li {
+        display: grid; grid-template-columns: 32px 1fr; gap: 10px;
+        padding: 18px 0; border-top: 1px solid #46516d;
+        counter-increment: beyond-principle;
+      }
+      .beyond-principles li:before {
+        content: counter(beyond-principle,decimal-leading-zero);
+        font: 20px var(--font-display); color: #b9d8be;
+      }
+      .beyond-principles h4 { margin: 0 0 4px; font-size: 17px; }
+      .beyond-principles p { margin: 0; font-size: 14px; }
+      .beyond-end { margin: 24px 0 0; color: #afb5d4; font-style: italic; font-size: 14px; }
+      @media (max-width: 880px) {
+        .beyond-intro { grid-template-columns: 1fr; gap: 24px; }
+        .beyond-books { grid-template-columns: 1fr; gap: 0; }
+        .beyond-book { grid-template-columns: 94px 1fr; gap: 20px; }
+        .beyond-jacket { font-size: 12px; }
+      }
+      @media (max-width: 590px) {
+        .beyond-principles { grid-template-columns: 1fr; }
+        .beyond-intro,.beyond-books { margin-bottom: 32px; }
+      }
+      @media print {
+        .beyond-scene,.beyond-jacket { display: none; }
+        .beyond-intro,.beyond-books,.beyond-book,.beyond-principles { display: block; }
+        .beyond-copy,.beyond-label,.beyond-author,.beyond-end,.beyond-principles li:before { color: #222; }
+      }
     </style>
   </head>
   <body>
@@ -1643,6 +1758,7 @@
         <a href="#about" data-section-link>◉ ABOUT</a>
         <a href="#projects" data-section-link>✦ PROJECTS</a>
         <a href="#skills" data-section-link>▥ SKILLS</a>
+        <a href="#beyond" data-section-link>◇ BEYOND</a>
         <a href="#contact" data-section-link>✉ CONTACT</a>
         <a href="assets/QaisAlasmarCV_2026.pdf" class="nav-cv" target="_blank" rel="noopener" aria-label="Qais's CV, PDF (opens in a new tab)">↗ CV</a>
       </nav>
@@ -1819,9 +1935,104 @@
         </div>
       </section>
 
+
+      <section id="beyond" class="section reveal" aria-labelledby="beyond-title" tabindex="-1">
+        <div class="section-heading">
+          <h2 class="section-title" id="beyond-title"><span class="number">04 /</span> BEYOND THE CODE &amp; MATS</h2>
+          <span class="kicker">A QUIETER SIDE QUEST</span>
+        </div>
+        <div class="beyond-intro">
+          <div class="beyond-copy">
+            <p class="beyond-eyebrow">PLAYER ONE // OFFLINE MODE</p>
+            <h3 class="beyond-lead">More than what I build.<br>More than how I perform.</h3>
+            <p class="subtle">I'm interested in intentional living, mental resilience and the pursuit of self-mastery. Coding and jiu-jitsu both remind me to stay curious, be patient with progress and keep showing up. Outside of both, I'm learning to protect my attention and make room for what matters.</p>
+          </div>
+          <figure class="beyond-scene">
+            <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-labelledby="beyond-scene-title">
+              <title id="beyond-scene-title">Pixel-art character in a white jiu-jitsu gi meditating cross-legged on a rock beneath a moon in the mountains</title>
+              <rect width="320" height="180" fill="#202b40"/>
+              <rect y="70" width="320" height="66" fill="#293b50"/>
+              <path d="M0 101H11V88H23V75H35V64H46V52H58V42H70V55H82V70H94V86H106V97H120V107H133V126H0Z" fill="#536977"/>
+              <path d="M46 52H58V42H70V55H76V68H66V60H60V66H51V59H46Z" fill="#a4afb0"/>
+              <path d="M96 121H111V106H125V91H139V75H151V64H163V49H175V38H187V50H199V66H211V78H223V91H238V108H252V126H96Z" fill="#475e6e"/>
+              <path d="M163 49H175V38H187V50H199V66H188V58H180V64H172V57H163Z" fill="#b0baba"/>
+              <path d="M212 126H225V111H237V96H248V84H260V72H272V60H284V72H296V86H308V101H320V142H212Z" fill="#6a7f81"/>
+              <path d="M0 127H28V118H54V123H79V112H105V124H130V137H0Z" fill="#344d51"/>
+              <path d="M190 137H218V120H239V127H264V114H289V121H320V147H190Z" fill="#344d51"/>
+              <path d="M0 138H40V145H82V138H118V150H202V140H257V147H320V180H0Z" fill="#263c3f"/>
+              <path d="M0 158H43V153H78V165H110V170H224V161H268V154H320V180H0Z" fill="#1c2d34"/>
+              <path d="M248 17H263V22H268V37H263V42H248V37H243V22H248Z" fill="#e8d9a8"/>
+              <g fill="#c0c8b7"><rect x="24" y="21" width="2" height="2"/><rect x="93" y="18" width="2" height="2"/><rect x="140" y="29" width="2" height="2"/><rect x="218" y="13" width="2" height="2"/><rect x="290" y="49" width="2" height="2"/></g>
+              <g fill="#899d9d" opacity=".48"><path d="M14 46H26V43H47V46H57V49H14Z"/><path d="M198 49H211V46H228V49H237V52H198Z"/></g>
+              <!-- Stepped silhouette of the foreground rock -->
+              <path d="M104 180V168H112V156H123V146H138V140H181V146H197V154H205V168H214V180Z" fill="#111e27"/>
+              <path d="M110 176V169H118V158H128V150H142V145H178V150H194V158H201V170H207V180H110Z" fill="#5c696b"/>
+              <path d="M128 150H142V145H178V150H194V155H180V159H139V155H128Z" fill="#83918b"/>
+              <path d="M119 166H139V161H153V169H145V180H119Z M174 160H188V167H201V180H178Z" fill="#3c4b52"/>
+              <!-- Cross-legged gi avatar; same dark hair and white gi as the hero -->
+              <g stroke="#171c30" stroke-width="2" stroke-linejoin="miter">
+                <path d="M147 124L132 129L127 135V141L139 145H181L193 141V135L188 129L173 124Z" fill="#bbbcd1"/>
+                <path d="M146 126L135 132L151 140H169L185 132L174 126Z" fill="#f1efff"/>
+                <path d="M148 101L140 106L134 124L142 130L149 118H171L178 130L186 124L180 106L172 101Z" fill="#e5e4f2"/>
+                <path d="M148 101H172L177 126H143Z" fill="#f5f3ff"/>
+                <path d="M150 103L160 119L170 103L173 108L162 124H157L147 108Z" fill="#c3c4dc"/>
+                <path d="M143 122H177V127H143Z" fill="#e7e5ed"/>
+                <path d="M143 122H177V127H143Z" fill="#f7f5f2"/>
+                <path d="M157 122H163V128H157Z" fill="#b7b6c4"/>
+                <path d="M135 125H143L148 130L144 134H136L132 130Z M177 125H185L188 130L184 134H176L172 130Z" fill="#dba77f"/>
+                <path d="M150 81H170V85H174V98H170V103H150V98H146V85H150Z" fill="#e3ad84"/>
+                <path d="M146 85V79H151V75H169V78H175V85H170V90H166V85H151V90H146Z" fill="#272437"/>
+                <path d="M151 94H156M164 94H169" stroke="#4a3736" stroke-width="1.5"/>
+                <path d="M157 99H163" stroke="#985e50" stroke-width="1"/>
+                <path d="M147 140H159V143H145Z M161 140H173L175 143H161Z" fill="#dba77f"/>
+              </g>
+              <path d="M64 170H70V165H72V170H79V172H64Z M243 173H251V166H253V173H261V175H243Z" fill="#82947e"/>
+            </svg>
+            <figcaption><span>✦ THE QUIET LEVEL</span><span>FOCUS / PATIENCE / PRESENCE</span></figcaption>
+          </figure>
+        </div>
+
+        <h3 class="beyond-label">01 // BOOKS THAT SHAPE ME</h3>
+        <ul class="beyond-books">
+          <li class="beyond-book">
+            <div class="beyond-jacket jacket-mountain" aria-hidden="true">
+              <span>THE<br>MOUNTAIN<br>IS YOU</span>
+              <svg viewBox="0 0 64 40" fill="none"><path d="M2 36L23 9L33 23L41 13L62 36Z" stroke="currentColor" stroke-width="2"/><path d="M16 18L23 9L29 18" stroke="currentColor" stroke-width="2"/></svg>
+              <small>BRIANNA WIEST</small>
+            </div>
+            <div><h4>The Mountain Is You</h4><p class="beyond-author">Brianna Wiest</p><p class="subtle">Self-mastery starts with understanding the patterns that hold us back.</p></div>
+          </li>
+          <li class="beyond-book">
+            <div class="beyond-jacket jacket-minimal" aria-hidden="true">
+              <span>DIGITAL<br>MINIMALISM</span>
+              <svg viewBox="0 0 64 40" fill="none"><circle cx="32" cy="20" r="13" stroke="currentColor" stroke-width="1.5"/><path d="M32 13V27M25 20H39" stroke="currentColor" stroke-width="1.5"/></svg>
+              <small>CAL NEWPORT</small>
+            </div>
+            <div><h4>Digital Minimalism</h4><p class="beyond-author">Cal Newport</p><p class="subtle">Use technology with intention instead of letting it dictate where attention goes.</p></div>
+          </li>
+          <li class="beyond-book">
+            <div class="beyond-jacket jacket-resilience" aria-hidden="true">
+              <span>CAN'T<br>HURT ME</span>
+              <svg viewBox="0 0 64 40" fill="none"><path d="M36 2L16 23H30L27 38L48 16H34Z" fill="currentColor"/></svg>
+              <small>DAVID GOGGINS</small>
+            </div>
+            <div><h4>Can't Hurt Me</h4><p class="beyond-author">David Goggins</p><p class="subtle">Build resilience by facing difficult things and following through on commitments.</p></div>
+          </li>
+        </ul>
+
+        <h3 class="beyond-label">02 // PERSONAL OPERATING PRINCIPLES</h3>
+        <ol class="beyond-principles">
+          <li><div><h4>Less, but better.</h4><p class="subtle">Protect my attention. Be intentional about what I consume.</p></div></li>
+          <li><div><h4>Embrace discomfort.</h4><p class="subtle">Choose meaningful challenges over the easy option.</p></div></li>
+          <li><div><h4>Master yourself.</h4><p class="subtle">Measure progress against who I was yesterday.</p></div></li>
+          <li><div><h4>Stay a student.</h4><p class="subtle">There is always something to learn, on the mats and beyond.</p></div></li>
+        </ol>
+        <p class="beyond-end">A work in progress, just like everything I build.</p>
+      </section>
+
       <section id="contact" class="section reveal" aria-labelledby="contact-title" tabindex="-1">
         <div class="section-heading">
-          <h2 class="section-title" id="contact-title"><span class="number">04 /</span> FIND ME</h2>
+          <h2 class="section-title" id="contact-title"><span class="number">05 /</span> FIND ME</h2>
           <span class="kicker">EMAIL, LINKS &amp; CV</span>
         </div>
         <div class="contact-panel">
