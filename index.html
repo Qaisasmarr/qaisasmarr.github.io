@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#09091a">
-    <meta name="description" content="I’m Qais, a computer science student at Concordia. Here are some projects I’ve worked on, including Adaptive French and a Dijkstra route planner.">
+    <meta name="description" content="I’m Qais, a computer science student at Concordia. Here are some projects I’ve worked on, including a C++ maze game you can play here.">
     <title>QAIS.EXE — Qais's Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -279,12 +279,6 @@
 
       .btn-primary:hover {
         box-shadow: 8px 8px #3d7433;
-      }
-
-      .microcopy {
-        font: 17px var(--font-display);
-        color: #97a5cb;
-        margin-top: 29px;
       }
 
       .stage-frame {
@@ -754,7 +748,7 @@
 
       .skills-grid {
         display: grid;
-        grid-template-columns: repeat(4,1fr);
+        grid-template-columns: repeat(5,minmax(0,1fr));
         gap: 15px;
       }
 
@@ -1005,13 +999,72 @@
         letter-spacing: 1px;
       }
 
-      .project-card:nth-child(3) .scene-icon {
-        color: var(--pink);
-        font: 72px var(--font-pixel);
-        text-shadow: 0 0 30px #fa69d3;
-        letter-spacing: -12px;
-        padding-right: 16px;
+      .maze-scene .scene-icon { padding-top: 20px; }
+      #maze-fox { width: 90px; height: 84px; image-rendering: pixelated; }
+      .maze-start, .maze-links {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
       }
+      .maze-start {
+        width: fit-content;
+        margin-top: 16px;
+        padding: 8px 0;
+        color: var(--lime);
+        font: 21px var(--font-display);
+        letter-spacing: 1px;
+      }
+      .maze-start:hover, .section-heading a:hover { color: var(--yellow); }
+      .maze-links { margin-top: auto; }
+      .maze-links .card-link { align-self: center; margin: 0; }
+      .maze-play {
+        color: #11142e;
+        background: var(--lime);
+        box-shadow: 0 4px #578649;
+        font: 20px var(--font-display);
+        padding: 9px 15px;
+      }
+      .maze-play:hover, .maze-play:focus-visible { background: var(--yellow); }
+      .maze-scene:focus-visible { outline-offset: -4px; }
+      #maze-player {
+        background: var(--background);
+        color: var(--white);
+        width: 100%;
+        height: 100%;
+        height: 100dvh;
+        max-width: none;
+        max-height: none;
+        margin: 0;
+        padding: 0;
+        border: none;
+      }
+      #maze-player[open] { display: flex; flex-direction: column; }
+      #maze-player::backdrop { background: var(--background); }
+      html:has(#maze-player[open]) { overflow: hidden; }
+      html:has(#maze-player[open]) #cursor { display: none; }
+      #maze-player, #maze-player a, #maze-player button { cursor: auto; }
+      .maze-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font: 18px var(--font-display);
+        padding: env(safe-area-inset-top) 2vw 0;
+        border-bottom: 1px solid #45507f;
+      }
+      .maze-bar button, .maze-bar a {
+        background: none;
+        color: var(--cyan);
+        padding: 12px 6px;
+        border: 0;
+      }
+      #maze-player .maze-bar :is(button,a) { cursor: pointer; }
+      .maze-bar :is(button,a):hover { color: var(--yellow); }
+      #maze-player iframe { flex: 1; min-height: 0; width: 100%; border: 0; }
+      @media (max-width: 1100px) and (min-width: 881px) {
+        .skills-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      }
+      @media print { .maze-start, .maze-play, #maze-player[open] { display: none; } }
 
       .project-card .card-scene:after {
         content: '';
@@ -1589,7 +1642,7 @@
           margin-bottom: 12px;
         }
 
-        .hero-copy .subtitle, .hero-copy .blurb, .microcopy, .subtle, .about-grid p, .card-body p, .card-body .project-note, .technologies, .panel-heading, .fact-label, .fact-value, .tag, .skill-title, .skill-desc, .card-link, .secondary-note {
+        .hero-copy .subtitle, .hero-copy .blurb, .subtle, .about-grid p, .card-body p, .card-body .project-note, .technologies, .panel-heading, .fact-label, .fact-value, .tag, .skill-title, .skill-desc, .card-link, .secondary-note {
           color: #222;
         }
 
@@ -1778,12 +1831,12 @@
           <p class="hero-eyebrow"><span class="live" aria-hidden="true"></span> QAIS // COMPUTER SCIENCE</p>
           <h1 id="main-title">HELLO,<br>I'M <span class="accent">QAIS</span></h1>
           <p class="subtitle">CS at Concordia. BJJ off-screen.</p>
-          <p class="blurb">I'm a computer science student in Montréal. My projects include a French vocabulary trainer in Python and a route planner in Java. Here's a look at the code and what each project does.</p>
+          <p class="blurb">I'm a computer science student in Montréal. I built a French vocabulary trainer in Python, a route planner in Java and a maze game in C++.</p>
           <div class="actions">
             <a class="btn btn-primary" href="#projects">↗ VIEW PROJECTS</a>
             <a class="btn" href="assets/QaisAlasmarCV_2026.pdf" target="_blank" rel="noopener" aria-label="View Qais's CV, PDF (opens in a new tab)">▤ VIEW MY CV</a>
           </div>
-          <p class="microcopy">A small portfolio with an arcade look.</p>
+          <a class="maze-start" href="/maze-runner-2d/" data-play-maze>▶ PLAY MAZE RUNNER</a>
         </div>
         <div>
           <div class="stage-frame" id="stage" role="group" aria-label="Pixel-art dojo at night">
@@ -1885,9 +1938,8 @@
       <section id="projects" class="section reveal" aria-labelledby="projects-title" tabindex="-1">
         <div class="section-heading">
           <h2 class="section-title" id="projects-title"><span class="number">02 /</span> PROJECTS</h2>
-          <span class="kicker">CODE YOU CAN READ &amp; RUN</span>
+          <a class="kicker" href="https://github.com/Qaisasmarr" target="_blank" rel="noopener noreferrer">↗ MY GITHUB</a>
         </div>
-        <p class="subtle">Two projects, with different problems to work through. Each repository has instructions for running it locally.</p>
         <div class="projects-grid">
           <article class="project-card">
             <div class="card-scene"><span class="project-eyebrow">01 // VOCABULARY PRACTICE</span><div class="scene-icon" aria-hidden="true">🧠</div></div>
@@ -1910,12 +1962,19 @@
             </div>
           </article>
           <article class="project-card">
-            <div class="card-scene"><span class="project-eyebrow">SOURCE // GITHUB</span><div class="scene-icon" aria-hidden="true">&lt;/&gt;</div></div>
+            <a class="card-scene maze-scene" href="/maze-runner-2d/" data-play-maze aria-label="Play Maze Runner 2D">
+              <span class="project-eyebrow">03 // ARCADE</span>
+              <div class="scene-icon" aria-hidden="true"><canvas id="maze-fox" width="15" height="14"></canvas></div>
+            </a>
             <div class="card-body">
-              <h3>READ THE CODE</h3>
-              <p>Prefer to start with the source? My GitHub profile links to these projects. Open a repository to see how it's organized, read the README, or try it on your own machine.</p>
-              <div class="technologies">SOURCE · SETUP · PROJECT NOTES</div>
-              <a class="card-link" href="https://github.com/Qaisasmarr" target="_blank" rel="noopener noreferrer" aria-label="Qais's GitHub profile (opens in a new tab)">↗ OPEN GITHUB</a>
+              <h3>MAZE RUNNER 2D</h3>
+              <p>Guide a fox through five mazes. Collect three crystals to open the portal, and watch for shortcuts as the walls change.</p>
+              <p class="project-note">Following every hint on level 3 takes 102 moves. Can you do it in 92?</p>
+              <div class="technologies">C++17 · WEBASSEMBLY · CANVAS</div>
+              <div class="maze-links">
+                <a class="maze-play" href="/maze-runner-2d/" data-play-maze>▶ PLAY GAME</a>
+                <a class="card-link" href="https://github.com/Qaisasmarr/maze-runner-2d" target="_blank" rel="noopener noreferrer" aria-label="Maze Runner source code on GitHub">↗ SOURCE</a>
+              </div>
             </div>
           </article>
         </div>
@@ -1926,12 +1985,12 @@
           <h2 class="section-title" id="skills-title"><span class="number">03 /</span> TOOLS &amp; TOPICS</h2>
           <span class="kicker">FROM THE PROJECTS ABOVE</span>
         </div>
-        <p class="subtle">These are the languages and concepts used in the two featured projects.</p>
         <div class="skills-grid">
           <div class="skill-tile"><span class="skill-icon" aria-hidden="true">🐍</span><h3 class="skill-title">PYTHON</h3><p class="skill-desc">QUIZ LOGIC &amp; REVIEW HISTORY</p></div>
           <div class="skill-tile"><span class="skill-icon" aria-hidden="true">☕</span><h3 class="skill-title">JAVA</h3><p class="skill-desc">ROUTING &amp; SWING INTERFACE</p></div>
+          <div class="skill-tile"><span class="skill-icon" aria-hidden="true">🎮</span><h3 class="skill-title">C++</h3><p class="skill-desc">MAZE GENERATION &amp; WEBASSEMBLY</p></div>
           <div class="skill-tile"><span class="skill-icon" aria-hidden="true">🤖</span><h3 class="skill-title">MACHINE LEARNING</h3><p class="skill-desc">EXPERIMENTAL RECALL MODEL</p></div>
-          <div class="skill-tile"><span class="skill-icon" aria-hidden="true">🧩</span><h3 class="skill-title">GRAPH ALGORITHMS</h3><p class="skill-desc">DIJKSTRA &amp; WEIGHTED EDGES</p></div>
+          <div class="skill-tile"><span class="skill-icon" aria-hidden="true">🧩</span><h3 class="skill-title">GRAPH ALGORITHMS</h3><p class="skill-desc">DIJKSTRA, DFS &amp; BFS</p></div>
         </div>
       </section>
 
@@ -2055,6 +2114,13 @@
       </section>
       <footer><span>© <span id="year">2026</span> QAIS.EXE</span><span>THANKS FOR STOPPING BY <span class="foot-accent" aria-hidden="true">✦</span></span></footer>
     </main>
+    <dialog id="maze-player" aria-label="Maze Runner 2D">
+      <div class="maze-bar">
+        <button type="button" id="maze-back">← BACK TO PORTFOLIO</button>
+        <a href="/maze-runner-2d/" target="_blank" rel="noopener noreferrer">OPEN IN NEW TAB ↗</a>
+      </div>
+      <iframe title="Maze Runner 2D game" id="maze-frame"></iframe>
+    </dialog>
     <script>
       (() => {
         'use strict';
@@ -2313,6 +2379,55 @@
           });
         }
 
+        function setupMaze() {
+          const dialog = document.getElementById('maze-player');
+          const frame = document.getElementById('maze-frame');
+          const back = document.getElementById('maze-back');
+          const ctx = document.getElementById('maze-fox').getContext('2d');
+          const colors = { b:'#21132c', o:'#ff722e', f:'#ffac42', w:'#fff2ca', c:'#50f3d8', t:'#21bdb7' };
+          const fox = [
+            '..b.......b....', '..bo.....ob....', '..bfo...ofb....', '..bffoooffb....',
+            '.booooooooob...', '.bofooooofob...', '.booboooboob...', '.bwwbwwwbwwb..w',
+            '..bwwwbwwwb..ww', '...bwwwwwb..wof', '..bcccccctbbfof', '..botwwtoobfoob',
+            '..bofwwfoobobb.', '...bb..bbbbb...'
+          ];
+          fox.forEach((row,y) => {
+            for (let x = 0; x < row.length; x++) {
+              if (row[x] === '.') continue;
+              ctx.fillStyle = colors[row[x]];
+              ctx.fillRect(x, y, 1, 1);
+            }
+          });
+
+          // Keep the links usable on their own, including Ctrl/Cmd-click.
+          if (!dialog.showModal || !/^https?:$/.test(location.protocol)) return;
+          function closeGame() {
+            back.focus(); // Blur pauses the game, keeping the run for the next visit.
+            dialog.close();
+          }
+          back.addEventListener('click', closeGame);
+          frame.addEventListener('load', () => {
+            if (!frame.hasAttribute('src')) return;
+            frame.contentDocument?.addEventListener('keydown', event => {
+              if (event.key !== 'Escape') return;
+              event.preventDefault();
+              event.stopPropagation();
+              closeGame();
+            }, true);
+            if (dialog.open) frame.contentWindow.focus();
+          });
+          for (const link of document.querySelectorAll('[data-play-maze]')) {
+            link.setAttribute('aria-haspopup', 'dialog');
+            link.addEventListener('click', event => {
+              if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              dialog.showModal();
+              if (!frame.hasAttribute('src')) frame.src = link.href;
+              else frame.contentWindow.focus();
+            });
+          }
+        }
+
         function setupCursor() {
           const cursor = document.getElementById('cursor');
           let lastSparkTime = 0;
@@ -2322,7 +2437,7 @@
           }
 
           document.addEventListener('pointermove', event => {
-            if (animationsPaused || !finePointer.matches || event.pointerType !== 'mouse') {
+            if (document.getElementById('maze-player').open || animationsPaused || !finePointer.matches || event.pointerType !== 'mouse') {
               hideCursor();
               return;
             }
@@ -2366,6 +2481,7 @@
         setupNavigation();
         setupReveals();
         setupCursor();
+        setupMaze();
       })();
     </script>
   </body>
